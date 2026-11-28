@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talentos – catálogo de servicios</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#16252f;--mute:#5d6f78;--line:#d9e3df;--pri:#0f766e;--onpri:#fff;--acc:#f2b705;--chip:#dcebe7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1f;--card:#18262d;--ink:#e8f1ee;--mute:#93a7ae;--line:#2a3b43;--pri:#3cc2b3;--onpri:#06201d;--chip:#21353b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1f;--card:#18262d;--ink:#e8f1ee;--mute:#93a7ae;--line:#2a3b43;--pri:#3cc2b3;--onpri:#06201d;--chip:#21353b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+header{padding:18px 18px 10px}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--mute);font-size:.92rem;margin-top:4px}
+.search{margin-top:14px;width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+.search:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--chip);color:var(--ink);padding:9px 15px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pri);color:var(--onpri)}
+main{flex:1;overflow-y:auto;padding:4px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.av{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#fff}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:1.05rem}
+.job{color:var(--mute);font-size:.88rem;margin-top:1px}
+.meta{display:flex;gap:12px;font-size:.85rem;margin-top:6px;font-weight:600}
+.star{color:#c98f00}
+.fav{flex:none;border:0;background:transparent;font-size:1.5rem;cursor:pointer;color:var(--mute);padding:6px;line-height:1}
+.fav[aria-pressed="true"]{color:#e0457b}
+.empty{text-align:center;color:var(--mute);padding:40px 20px;line-height:1.5}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+nav button{flex:1;border:0;background:none;padding:12px 0 14px;font:inherit;font-size:.82rem;font-weight:600;color:var(--mute);cursor:pointer}
+nav button[aria-current="page"]{color:var(--pri)}
+nav .ic{display:block;font-size:1.3rem;margin-bottom:2px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .3s ease;max-height:85%;overflow-y:auto}
+.sheet.on{transform:none}
+.sheet .av{width:68px;height:68px;font-size:1.5rem;border-radius:20px}
+.top{display:flex;gap:16px;align-items:center}
+.sheet p{color:var(--mute);line-height:1.5;margin:16px 0}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:var(--chip);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.1rem}
+.stat span{font-size:.78rem;color:var(--mute)}
+.cta{width:100%;margin-top:18px;border:0;background:var(--pri);color:var(--onpri);padding:15px;border-radius:14px;font:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}
+.cta.done{background:var(--acc);color:#2b2100}
+.close{border:0;background:none;color:var(--mute);font:inherit;width:100%;margin-top:8px;padding:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Talentos</h1>
+    <p class="sub">Encuentra quién te ayude hoy</p>
+    <input class="search" id="q" type="search" placeholder="Busca un servicio o persona" aria-label="Buscar">
+  </header>
+  <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <main id="list"></main>
+  <nav>
+    <button id="tabAll" aria-current="page"><span class="ic">🔎</span>Explorar</button>
+    <button id="tabFav"><span class="ic">♥</span>Favoritos</button>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle"></section>
+</div>
+
+<script>
+const DATA=[
+ {id:1,n:"Marisol Ramírez",j:"Diseñadora gráfica",c:"Diseño",r:4.9,p:350,t:128,col:"#c2410c",b:"Logos, menús y redes sociales para negocios locales. Entrego en 48 horas con dos rondas de cambios incluidas."},
+ {id:2,n:"Diego Hernández",j:"Electricista certificado",c:"Hogar",r:4.8,p:280,t:214,col:"#1d4ed8",b:"Instalaciones, cortos y mantenimiento en casas y locales. Reviso sin costo si ya tienes cotización."},
+ {id:3,n:"Ana Lucía Torres",j:"Tutora de matemáticas",c:"Clases",r:5.0,p:200,t:96,col:"#7e22ce",b:"Cálculo, álgebra y estadística para prepa y universidad. Explico con ejemplos y ejercicios resueltos."},
+ {id:4,n:"Carlos Mendoza",j:"Desarrollador web",c:"Tecnología",r:4.7,p:600,t:61,col:"#0f766e",b:"Páginas, tiendas en línea y apps sencillas. Código limpio y mantenimiento después de entregar."},
+ {id:5,n:"Fernanda Ortiz",j:"Fotógrafa de eventos",c:"Diseño",r:4.9,p:900,t:77,col:"#be185d",b:"Cobertura de bodas, XV años y eventos corporativos. Galería digital lista en una semana."},
+ {id:6,n:"Luis Alberto Vega",j:"Plomero",c:"Hogar",r:4.6,p:250,t:303,col:"#0369a1",b:"Fugas, boilers y destapes. Llego el mismo día y dejo todo limpio."},
+ {id:7,n:"Paola Núñez",j:"Profesora de inglés",c:"Clases",r:4.9,p:220,t:150,col:"#b45309",b:"Conversación, preparación TOEFL y inglés para trabajo. Clases en línea o presenciales."},
+ {id:8,n:"Jorge Salazar",j:"Soporte técnico",c:"Tecnología",r:4.8,p:300,t:188,col:"#4d7c0f",b:"Reparo laptops, redes y celulares. Recupero archivos y configuro tu equipo nuevo."}
+];
+const CATS=["Todos",...new Set(DATA.map(d=>d.c))];
+let cat="Todos",tab="all",favs=new Set(),contacted=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("favs")||"[]"))}catch(e){}
+const $=s=>document.querySelector(s);
+const ini=n=>n.split(" ").slice(0,2).map(w=>w[0]).join("");
+function save(){try{localStorage.setItem("favs",JSON.stringify([...favs]))}catch(e){}}
+
+function renderChips(){
+  $("#chips").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const rows=DATA.filter(d=>(cat==="Todos"||d.c===cat)&&(tab==="all"||favs.has(d.id))&&(d.n+d.j+d.c).toLowerCase().includes(q));
+  $("#list").innerHTML=rows.length?rows.map(d=>`
+    <div class="card" role="button" tabindex="0" data-id="${d.id}">
+      <div class="av" style="background:${d.col}">${ini(d.n)}</div>
+      <div class="info"><div class="name">${d.n}</div><div class="job">${d.j}</div>
+        <div class="meta"><span><span class="star">★</span> ${d.r.toFixed(1)}</span><span>Desde $${d.p}</span></div></div>
+      <button class="fav" data-fav="${d.id}" aria-pressed="${favs.has(d.id)}" aria-label="Guardar en favoritos">${favs.has(d.id)?"♥":"♡"}</button>
+    </div>`).join(""):
+    `<p class="empty">${tab==="fav"?"Aún no guardas a nadie. Toca el corazón en un perfil para verlo aquí.":"No hay resultados. Prueba con otra palabra o categoría."}</p>`;
+}
+function openSheet(id){
+  const d=DATA.find(x=>x.id===id),done=contacted.has(id);
+  $("#sheet").innerHTML=`
+    <div class="top"><div class="av" style="background:${d.col}">${ini(d.n)}</div>
+      <div><div class="name" style="font-size:1.3rem">${d.n}</div><div class="job">${d.j}</div></div></div>
+    <p>${d.b}</p>
+    <div class="stats">
+      <div class="stat"><b>★ ${d.r.toFixed(1)}</b><span>Calificación</span></div>
+      <div class="stat"><b>${d.t}</b><span>Trabajos</span></div>
+      <div class="stat"><b>$${d.p}</b><span>Desde</span></div>
+    </div>
+    <button class="cta ${done?"done":""}" id="cta" data-id="${id}">${done?"Solicitud enviada":"Contactar"}</button>
+    <button class="close" id="close">Cerrar</button>`;
+  $("#sheet").classList.add("on");$("#scrim").classList.add("on");
+}
+function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}
+
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;renderChips();render()});
+$("#q").addEventListener("input",render);
+$("#list").addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");
+  if(f){e.stopPropagation();const id=+f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);save();render();return}
+  const c=e.target.closest(".card");if(c)openSheet(+c.dataset.id);
+});
+$("#list").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))openSheet(+e.target.dataset.id)});
+$("#sheet").addEventListener("click",e=>{
+  if(e.target.id==="close")closeSheet();
+  if(e.target.id==="cta"){contacted.add(+e.target.dataset.id);e.target.textContent="Solicitud enviada";e.target.classList.add("done")}
+});
+$("#scrim").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function setTab(t){tab=t;$("#tabAll").toggleAttribute("aria-current",t==="all");$("#tabFav").toggleAttribute("aria-current",t==="fav");
+  $("#tabAll").setAttribute("aria-current",t==="all"?"page":"false");$("#tabFav").setAttribute("aria-current",t==="fav"?"page":"false");render()}
+$("#tabAll").onclick=()=>setTab("all");$("#tabFav").onclick=()=>setTab("fav");
+renderChips();render();
+</script>
+</body>
+</html>
