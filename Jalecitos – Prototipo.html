@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jalecitos – Prototipo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--out:#DCE4E0;--bg:#F4F6F3;--card:#fff;--ink:#14231F;--mut:#5E706A;--pri:#14524A;--onpri:#fff;--pri2:#E1EFEA;--acc:#F2A83B;--jac:#6C4FB8;--line:#DDE5E1;--bad:#B3402F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#070D0C;--bg:#0E1715;--card:#16231F;--ink:#EAF1EE;--mut:#9DB0A9;--pri:#4FB7A3;--onpri:#07201B;--pri2:#1C3530;--line:#27403A;--jac:#A790F0}}
+:root[data-theme="dark"]{--out:#070D0C;--bg:#0E1715;--card:#16231F;--ink:#EAF1EE;--mut:#9DB0A9;--pri:#4FB7A3;--onpri:#07201B;--pri2:#1C3530;--line:#27403A;--jac:#A790F0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--out);font:15px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--jac);outline-offset:2px}
+.phone{width:390px;height:800px;max-height:100%;background:var(--bg);border-radius:38px;border:8px solid #0c1412;overflow:hidden;display:flex;flex-direction:column;position:relative}
+@media(max-width:500px){.phone{width:100%;height:100%;border:0;border-radius:0}}
+#screen{flex:1;overflow-y:auto;padding:14px 16px 18px}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif}
+h1{font-size:26px;line-height:1.1;font-weight:800}
+h2{font-size:19px;font-weight:700;margin:18px 0 8px}
+h3{font-size:16px;font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font-weight:800;font-size:22px;color:var(--pri)}
+.brand i{font-style:normal;color:var(--acc)}
+.seg{display:flex;background:var(--pri2);border-radius:999px;padding:3px}
+.seg button{padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--pri);color:var(--onpri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-family:'Bricolage Grotesque',sans-serif;color:#fff;flex:none}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--pri2);color:var(--pri);font-size:12px;font-weight:600;margin:0 4px 4px 0}
+.chip.new{background:var(--acc);color:#2a1a00}
+.chip.sel{background:var(--pri);color:var(--onpri)}
+.btn{background:var(--pri);color:var(--onpri);padding:12px 16px;border-radius:14px;font-weight:700;width:100%;text-align:center}
+.btn.alt{background:var(--pri2);color:var(--pri)}
+.btn.sm{padding:8px 12px;width:auto;font-size:13px;border-radius:12px}
+.inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:4px 0}
+.tabs button.on{color:var(--pri)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .plus{background:var(--pri);color:var(--onpri);border-radius:14px;margin:0 6px;padding:6px 0}
+.match{font-weight:800;color:var(--pri);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;text-align:right}
+.why{font-size:12.5px;color:var(--mut);margin-top:6px}
+.why b{color:var(--ink);font-weight:600}
+.hero{background:var(--pri);color:var(--onpri);border-radius:20px;padding:16px;margin-bottom:12px}
+.hero p{opacity:.9;margin:6px 0 12px;font-size:14px}
+.hero input{width:100%;padding:12px;border-radius:12px;border:0;font:inherit;background:var(--bg);color:var(--ink)}
+.bar{height:8px;border-radius:8px;background:var(--pri2);overflow:hidden;margin:6px 0}
+.bar span{display:block;height:100%;background:var(--pri)}
+.steps{display:flex;gap:4px;margin:8px 0 12px}
+.steps div{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);border-top:4px solid var(--line);padding-top:4px}
+.steps div.on{color:var(--pri);border-color:var(--pri)}
+.msg{max-width:80%;padding:9px 12px;border-radius:14px;margin-bottom:8px;font-size:14px}
+.msg.me{background:var(--pri);color:var(--onpri);margin-left:auto;border-bottom-right-radius:4px}
+.msg.them{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.sys{background:none;color:var(--mut);font-size:12px;text-align:center;max-width:100%}
+.stars button{font-size:26px;color:var(--line);padding:0 2px}
+.stars button.on{color:var(--acc)}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--bg);padding:11px 14px;border-radius:14px;font-size:14px;font-weight:500;z-index:5}
+.back{font-weight:600;color:var(--pri);margin-bottom:10px}
+.note{background:var(--pri2);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ink);margin:10px 0}
+.empty{text-align:center;padding:36px 12px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .25s ease-out}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div id="screen"></div>
+  <nav class="tabs" id="tabs" aria-label="Navegación principal"></nav>
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+<script>
+const P=[
+{id:1,n:'Rosa Elena Ibarra',o:'Plomería',c:'Hogar',z:'Tlaquepaque',r:4.8,rv:23,x:9,d:true,pr:'$250–450 por visita',t:['Fugas','Boiler','Instalaciones'],bio:'Plomera con 9 años de experiencia en casas y locales. Atiendo fugas el mismo día.',col:'#14524A'},
+{id:2,n:'Marco Antonio Reyes',o:'Reparación de equipos',c:'Tecnología',z:'Zapopan',r:4.6,rv:14,x:6,d:true,pr:'$200–350 por equipo',t:['Laptops','Celulares','Redes'],bio:'Reparo y configuro computadoras y celulares. Explico lo que encuentro antes de cobrar.',col:'#6C4FB8'},
+{id:3,n:'Daniela Cortés',o:'Diseño gráfico',c:'Diseño',z:'Guadalajara Centro',r:0,rv:0,x:2,d:true,pr:'$300–800 por proyecto',t:['Logotipos','Redes sociales','Menús'],bio:'Diseñadora autodidacta. Estoy armando mi portafolio con negocios de mi colonia.',col:'#C2562F',nuevo:true},
+{id:4,n:'Ernesto Villalobos',o:'Jardinería',c:'Hogar',z:'Zapopan',r:4.7,rv:9,x:12,d:false,pr:'$350 por jornada',t:['Poda','Riego','Huertos'],bio:'Mantenimiento de jardines y azoteas verdes. Agenda llena esta semana.',col:'#3B7A3B'},
+{id:5,n:'Itzel Montes',o:'Asesoría académica',c:'Educación',z:'Guadalajara Centro',r:4.9,rv:31,x:4,d:true,pr:'$150 por hora',t:['Matemáticas','Estadística','Redacción'],bio:'Estudiante de último semestre. Apoyo a prepa y primeros semestres de licenciatura.',col:'#1F6FA8'},
+{id:6,n:'Joel Barragán',o:'Electricidad',c:'Hogar',z:'Tonalá',r:5,rv:1,x:3,d:true,pr:'$300–500 por visita',t:['Contactos','Apagadores','Cableado'],bio:'Electricista con 3 años de oficio, empezando en la plataforma.',col:'#B07A10',nuevo:true}];
+let R=[
+{t:'Fuga en el baño',c:'Hogar',z:'Zapopan',b:'$400',f:'Hoy'},
+{t:'Logotipo para cafetería',c:'Diseño',z:'Guadalajara Centro',b:'$600',f:'Esta semana'},
+{t:'Clases de cálculo para examen',c:'Educación',z:'Tlaquepaque',b:'$150 / hora',f:'Sábado'}];
+const CATS=['Todas','Hogar','Tecnología','Diseño','Educación'];
+const ZON=['Toda la ZMG','Guadalajara Centro','Zapopan','Tlaquepaque','Tonalá'];
+const STEPS=['Contacto','Acuerdo','En curso','Finalizado'];
+const CURSOS=[{n:'Cómo fijar tus tarifas',p:100},{n:'Seguridad al atender en domicilio',p:40},{n:'Un perfil que inspira confianza',p:0}];
+const S={tab:'home',sub:null,role:'cliente',q:'',cat:'Todas',zona:'Toda la ZMG',disp:false,sel:null,chat:null,rev:{p:0,c:0,t:0},cursos:CURSOS,mine:[],tt:null};
+const ICON={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',buscar:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',publicar:'<path d="M12 5v14M5 12h14"/>',mensajes:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const $=s=>document.querySelector(s);
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+const av=p=>`<div class="av" style="background:${p.col}">${ini(p.n)}</div>`;
+const stars=p=>p.rv?`★ ${p.r.toFixed(1)} (${p.rv})`:'Sin reseñas aún';
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(S.tt);S.tt=setTimeout(()=>t.hidden=true,2600)}
+function go(tab,sub){S.tab=tab;S.sub=sub||null;render();$('#screen').scrollTop=0}
+function score(p){let s=0,w=[];
+ if(S.cat==='Todas')s+=25;else{s+=35;w.push('Misma categoría: '+p.c)}
+ if(S.q){s+=20;w.push('Coincide con “'+S.q+'”')}
+ if(S.zona==='Toda la ZMG')s+=10;else if(p.z===S.zona){s+=20;w.push('Atiende '+p.z)}
+ if(p.d){s+=15;w.push('Disponible esta semana')}
+ s+=Math.min(10,p.x);if(p.x>=5)w.push(p.x+' años de experiencia');
+ if(p.nuevo){s+=5;w.push('Perfil nuevo con visibilidad impulsada')}
+ return{s:Math.min(99,Math.round(s)),w}}
+function results(){const q=S.q.toLowerCase();
+ return P.filter(p=>(S.cat==='Todas'||p.c===S.cat)&&(!S.disp||p.d)&&(!q||(p.o+' '+p.t.join(' ')+' '+p.c).toLowerCase().includes(q)))
+ .map(p=>({p,m:score(p)})).sort((a,b)=>b.m.s-a.m.s)}
+function card(r){const{p,m}=r;return `<button class="card" style="display:block;width:100%;text-align:left" onclick="open_(${p.id})"><div class="row">${av(p)}<div class="grow"><h3>${p.n}</h3><div class="mut">${p.o} · ${p.z}</div><div class="mut">${stars(p)}</div></div><div class="match">${m.s}%<div class="mut" style="font-weight:500;font-family:Figtree">coincide</div></div></div><div class="why"><b>Por qué aparece:</b> ${m.w.join(' · ')||'Perfil de la zona'}</div></button>`}
+function open_(id){S.sel=P.find(p=>p.id===id);go(S.tab,'prov')}
+function home(){
+ if(S.role==='prestador')return `<div class="hero"><h1>Solicitudes cerca de ti</h1><p>Responde a lo que sabes hacer. Tu ubicación se muestra aproximada.</p></div>`+
+  [...S.mine,...R].map((r,i)=>`<div class="card"><h3>${r.t}</h3><div class="mut">${r.c} · ${r.z} · ${r.f}</div><div class="row" style="margin-top:8px"><span class="chip">Presupuesto ${r.b}</span><span class="grow"></span><button class="btn sm" onclick="toast('Propuesta enviada. El cliente decide si te contacta.')">Ofrecer ayuda</button></div></div>`).join('');
+ return `<div class="hero"><h1>¿Qué jale necesitas hoy?</h1><p>Encuentra a alguien de tu zona que sepa hacerlo.</p><input id="hq" placeholder="Plomería, diseño, clases…" onkeydown="if(event.key==='Enter')hs()"></div>
+ <div style="margin-bottom:6px">${CATS.slice(1).map(c=>`<button class="chip" onclick="S.cat='${c}';S.q='';go('buscar')">${c}</button>`).join('')}</div>
+ ${S.mine.length?`<h2>Mis solicitudes</h2>`+S.mine.map(r=>`<div class="card"><h3>${r.t}</h3><div class="mut">${r.c} · ${r.z} · ${r.f} · ${r.b}</div><div class="chip" style="margin-top:6px">Publicada</div></div>`).join(''):''}
+ <h2>Cerca de ti</h2>${results().slice(0,3).map(card).join('')}
+ <h2>Para crecer</h2><div class="card row"><div class="grow"><h3>Capacitación gratuita</h3><div class="mut">Cursos cortos para ofrecer mejor tus servicios.</div></div><button class="btn sm alt" onclick="go('perfil')">Ver</button></div>`}
+function hs(){S.q=$('#hq').value.trim();S.cat='Todas';go('buscar')}
+function buscar(){const rs=results();return `<h1 style="margin-bottom:10px">Buscar</h1>
+ <input class="inp" placeholder="Habilidad o servicio" value="${S.q}" oninput="S.q=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=$('.inp');i.focus();i.setSelectionRange(99,99)},350)">
+ <div>${CATS.map(c=>`<button class="chip ${S.cat===c?'sel':''}" onclick="S.cat='${c}';render()">${c}</button>`).join('')}</div>
+ <div class="row" style="margin:6px 0 10px"><select class="inp" style="margin:0" aria-label="Zona" onchange="S.zona=this.value;render()">${ZON.map(z=>`<option ${z===S.zona?'selected':''}>${z}</option>`).join('')}</select>
+ <button class="chip ${S.disp?'sel':''}" style="white-space:nowrap;margin:0" onclick="S.disp=!S.disp;render()">Disponible ya</button></div>
+ <div class="mut" style="margin-bottom:8px">${rs.length} resultado${rs.length===1?'':'s'}. El orden es una sugerencia; tú decides a quién contratar.</div>
+ ${rs.map(card).join('')||'<div class="empty">No hay perfiles con esos filtros. Prueba otra zona o quita “Disponible ya”.</div>'}`}
+function prov(){const p=S.sel;return `<button class="back" onclick="go(S.tab)">‹ Volver</button>
+ <div class="row">${av(p)}<div class="grow"><h1 style="font-size:22px">${p.n}</h1><div class="mut">${p.o} · ${p.z}</div></div></div>
+ <div style="margin:10px 0">${p.nuevo?'<span class="chip new">Perfil nuevo</span>':''}<span class="chip">${stars(p)}</span><span class="chip">${p.d?'Disponible esta semana':'Agenda llena'}</span></div>
+ <p>${p.bio}</p><h2>Habilidades</h2><div>${p.t.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+ <h2>Tarifa orientativa</h2><p>${p.pr}</p>
+ <div class="note">Las reseñas de este perfil provienen solo de contrataciones registradas. Las insignias de capacitación no equivalen a licencias oficiales.</div>
+ <h2>Reseñas verificadas</h2>${p.rv?`<div class="card"><div>★★★★★ <span class="mut">Puntualidad, calidad y trato</span></div><p style="margin-top:4px">“Llegó a tiempo y explicó el costo antes de empezar.”</p><div class="mut">Contratación registrada</div></div>`:'<div class="card mut">Aún no tiene reseñas. Ser de los primeros en contratar ayuda a que su perfil gane visibilidad.</div>'}
+ <button class="btn" onclick="contact()">Contactar</button>
+ <button class="btn alt" style="margin-top:8px" onclick="toast('Reporte enviado. Una persona lo revisará.')">Reportar perfil</button>`}
+function contact(){if(!S.chat||S.chat.pid!==S.sel.id)S.chat={pid:S.sel.id,step:0,msgs:[{k:'sys',t:'Tu ubicación exacta no se comparte hasta confirmar el acuerdo.'},{k:'them',t:'Hola, ¿en qué te puedo ayudar?'}]};go('mensajes','chat')}
+function chat(){const p=P.find(x=>x.id===S.chat.pid),c=S.chat,lab=['Confirmar acuerdo','Iniciar trabajo','Marcar como finalizado','Dejar reseña'][c.step];
+ return `<button class="back" onclick="go('mensajes')">‹ Mensajes</button><div class="row">${av(p)}<div class="grow"><h3>${p.n}</h3><div class="mut">${p.o}</div></div></div>
+ <div class="steps">${STEPS.map((s,i)=>`<div class="${i<=c.step?'on':''}">${s}</div>`).join('')}</div>
+ ${c.msgs.map(m=>`<div class="msg ${m.k}">${m.t}</div>`).join('')}
+ <div class="row" style="margin:12px 0"><input id="ci" class="inp" style="margin:0" placeholder="Escribe un mensaje" onkeydown="if(event.key==='Enter')send()"><button class="btn sm" onclick="send()">Enviar</button></div>
+ <button class="btn alt" onclick="adv()">${lab}</button>`}
+function send(){const i=$('#ci'),v=i.value.trim();if(!v)return;S.chat.msgs.push({k:'me',t:v});render();setTimeout(()=>{if(S.chat){S.chat.msgs.push({k:'them',t:'Perfecto, quedamos así. Confirmo disponibilidad.'});if(S.sub==='chat')render()}},900)}
+function adv(){const c=S.chat,m=['Acuerdo confirmado. Ahora se comparte la zona exacta del servicio.','Trabajo en curso.','Trabajo finalizado. Ya puedes dejar una reseña.'];
+ if(c.step===3){S.rev={p:0,c:0,t:0};return go('mensajes','rev')}c.msgs.push({k:'sys',t:m[c.step]});c.step++;render()}
+function mensajes(){if(!S.chat)return `<h1>Mensajes</h1><div class="empty">Aún no tienes conversaciones.<br>Busca un perfil y toca Contactar.</div>`;const p=P.find(x=>x.id===S.chat.pid);
+ return `<h1 style="margin-bottom:10px">Mensajes</h1><button class="card row" style="width:100%;text-align:left" onclick="go('mensajes','chat')">${av(p)}<div class="grow"><h3>${p.n}</h3><div class="mut">${STEPS[S.chat.step]} · ${S.chat.msgs.slice(-1)[0].t.slice(0,40)}…</div></div></button>`}
+function rev(){const p=P.find(x=>x.id===S.chat.pid),row=(k,l)=>`<label>${l}</label><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${S.rev[k]>=n?'on':''}" aria-label="${n} de 5" onclick="S.rev.${k}=${n};render()">★</button>`).join('')}</div>`;
+ return `<button class="back" onclick="go('mensajes','chat')">‹ Volver</button><h1 style="font-size:22px;margin-bottom:4px">Reseña para ${p.n}</h1><div class="mut" style="margin-bottom:10px">Vinculada a tu contratación registrada.</div>
+ ${row('p','Puntualidad')}${row('c','Calidad del trabajo')}${row('t','Trato')}
+ <label style="margin-top:10px">Comentario</label><textarea id="rc" class="inp" rows="3" placeholder="Cuenta cómo fue el servicio"></textarea>
+ <div class="note">Los comentarios se moderan. Quien reciba la reseña puede apelarla. Tú también serás evaluado por el prestador.</div>
+ <button class="btn" onclick="sendRev()">Publicar reseña</button>`}
+function sendRev(){if(!S.rev.p||!S.rev.c||!S.rev.t)return toast('Califica los tres criterios para publicar.');const p=P.find(x=>x.id===S.chat.pid);p.rv++;p.nuevo=false;if(!p.r)p.r=(S.rev.p+S.rev.c+S.rev.t)/3;S.chat=null;toast('Reseña publicada.');go('home')}
+function publicar(){return `<h1 style="margin-bottom:10px">Publicar solicitud</h1>
+ <label>¿Qué necesitas?</label><input id="pt" class="inp" placeholder="Ej. Reparar fuga en regadera">
+ <label>Categoría</label><select id="pc" class="inp">${CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}</select>
+ <label>Descripción</label><textarea id="pd" class="inp" rows="3" placeholder="Describe el trabajo con detalle"></textarea>
+ <div class="row"><div class="grow"><label>Presupuesto</label><input id="pb" class="inp" placeholder="$400"></div><div class="grow"><label>Cuándo</label><input id="pf" class="inp" placeholder="Hoy"></div></div>
+ <label>Zona aproximada</label><select id="pz" class="inp">${ZON.slice(1).map(z=>`<option>${z}</option>`).join('')}</select>
+ <div class="note">Solo se muestra tu zona, no tu domicilio.</div><button class="btn" onclick="pub()">Publicar y ver coincidencias</button>`}
+function pub(){const t=$('#pt').value.trim();if(!t)return toast('Escribe qué necesitas para publicar.');
+ S.mine.unshift({t,c:$('#pc').value,z:$('#pz').value,b:$('#pb').value||'Por definir',f:$('#pf').value||'Sin fecha'});S.cat=$('#pc').value;S.zona=$('#pz').value;S.q='';toast('Solicitud publicada.');go('buscar')}
+function perfil(){return `<h1 style="margin-bottom:10px">Mi perfil</h1><div class="card row"><div class="av" style="background:var(--jac)">TÚ</div><div class="grow"><h3>Tu nombre</h3><div class="mut">Zona aproximada: Guadalajara Centro</div></div></div>
+ <h2>Quiero…</h2><div class="seg"><button class="${S.role==='cliente'?'on':''}" style="flex:1" onclick="S.role='cliente';render()">Buscar servicios</button><button class="${S.role==='prestador'?'on':''}" style="flex:1" onclick="S.role='prestador';toast('Ahora ves solicitudes en Inicio.');render()">Ofrecer servicios</button></div>
+ <h2>Capacitación</h2>${S.cursos.map((c,i)=>`<div class="card"><div class="row"><h3 class="grow" style="font-size:15px">${c.n}</h3><button class="btn sm alt" onclick="S.cursos[${i}].p=Math.min(100,S.cursos[${i}].p+30);render()">${c.p>=100?'Completo':c.p?'Continuar':'Empezar'}</button></div><div class="bar"><span style="width:${c.p}%"></span></div><div class="mut">${c.p}%</div></div>`).join('')}
+ <h2>Privacidad</h2><div class="card mut">Solo guardamos datos mínimos. No pedimos domicilio exacto, datos bancarios ni documentos de identidad. Las funciones de IA, si se usan, no deciden contrataciones.</div>
+ <div class="note"><b>Prototipo de concepto (TRL 2–3).</b> Los perfiles, reseñas y precios son ficticios. Equipo 6, Innovación Tecnológica, UdeG.</div>`}
+function render(){
+ const v=S.sub==='prov'?prov():S.sub==='chat'&&S.chat?chat():S.sub==='rev'&&S.chat?rev():
+ {home:()=>`<div class="top"><div class="brand">jale<i>citos</i></div><div class="seg"><button class="${S.role==='cliente'?'on':''}" onclick="S.role='cliente';render()">Busco</button><button class="${S.role==='prestador'?'on':''}" onclick="S.role='prestador';render()">Ofrezco</button></div></div>`+home(),buscar,publicar,mensajes,perfil}[S.tab]();
+ $('#screen').innerHTML=typeof v==='function'?v():v;
+ $('#tabs').innerHTML=['home','buscar','publicar','mensajes','perfil'].map(t=>`<button class="${S.tab===t?'on':''} ${t==='publicar'?'plus':''}" onclick="go('${t}')" aria-label="${t}"><svg viewBox="0 0 24 24">${ICON[t]}</svg>${t==='home'?'Inicio':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}
+render();
+</script>
+</body>
+</html>
